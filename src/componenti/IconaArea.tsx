@@ -67,7 +67,11 @@ export const COLORI_AREA: Record<string, string> = {
   grigio: '#97a1b0',
 };
 
-/** Icona rotonda di una macro-area (o di un conto), nel suo colore. */
+/**
+ * Icona di una macro-area o di un conto, in stile sobrio: icona a linea sottile
+ * su una tessera neutra, uguale per tutte. Il colore dell'area resta solo nel
+ * piccolo punto in basso a destra, così si riconosce senza "colorare" la pagina.
+ */
 export function IconaArea({
   area,
   misura = 40,
@@ -77,18 +81,11 @@ export function IconaArea({
 }) {
   const Componente = (area?.icona && ICONE_AREA[area.icona]) || IconDots;
   const colore = (area?.colore && COLORI_AREA[area.colore]) || COLORI_AREA.grigio;
+  const punto = Math.max(6, Math.round(misura * 0.24));
   return (
-    <span
-      className="icona-area"
-      style={{
-        width: misura,
-        height: misura,
-        color: colore,
-        background: `color-mix(in srgb, ${colore} 15%, transparent)`,
-      }}
-      aria-hidden="true"
-    >
-      <Componente size={Math.round(misura * 0.5)} stroke={1.7} />
+    <span className="icona-area" style={{ width: misura, height: misura, borderRadius: Math.round(misura * 0.3) }} aria-hidden="true">
+      <Componente size={Math.round(misura * 0.5)} stroke={1.5} />
+      <i className="icona-area-punto" style={{ width: punto, height: punto, background: colore }} />
     </span>
   );
 }

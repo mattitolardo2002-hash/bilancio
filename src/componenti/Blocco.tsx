@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { IconBackspace, IconFaceId, IconLock } from '@tabler/icons-react';
+import { IconBackspace, IconFaceId } from '@tabler/icons-react';
+import logo from '../risorse/logo.svg';
 import { leggiBlocco, verificaCodice, verificaFaceId } from '../dati/blocco';
 
 // Schermata di blocco: copre tutta l'app finché non si sblocca.
@@ -47,7 +48,7 @@ export function Blocco({ onSblocca }: { onSblocca: () => void }) {
 
   return (
     <div className="blocco">
-      <span className="blocco-icona"><IconLock size={28} stroke={1.7} /></span>
+      <img className="blocco-logo" src={logo} alt="" aria-hidden="true" />
       <h1>Bilancio bloccato</h1>
       <p className="testo-tenue">{attesa > 0 ? `Troppi tentativi: riprova tra ${attesa} s` : 'Inserisci il codice'}</p>
       <div className="pallini" aria-label={`${codice.length} cifre su 6`}>

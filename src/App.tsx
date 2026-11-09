@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { db } from './dati/db';
 import { leggiBlocco } from './dati/blocco';
 import { Blocco } from './componenti/Blocco';
+import { Avvio } from './componenti/Avvio';
 import { usePosizione, vai, useApriNuovoMovimento } from './navigazione';
 import { BarraNavigazione } from './componenti/BarraNavigazione';
 import { NuovoMovimento } from './componenti/NuovoMovimento';
@@ -25,6 +26,8 @@ export function App() {
 
   // Se il browser non permette di salvare (es. navigazione privata) lo diciamo subito,
   // invece di lasciar credere che i dati vengano salvati.
+  const [intro, setIntro] = useState(true);
+  const fineIntro = useCallback(() => setIntro(false), []);
   const [archivioKo, setArchivioKo] = useState(false);
   useEffect(() => {
     db.open().catch(() => setArchivioKo(true));
@@ -53,6 +56,8 @@ export function App() {
     );
   }
 
+  // All'apertura: l'intro animata (si salta toccando lo schermo).
+  if (intro) return <Avvio onFine={fineIntro} />;
   // Finché non sappiamo se c'è il blocco non mostriamo niente: nessun dato visibile.
   if (bloccata === null) return null;
   if (bloccata) return <Blocco onSblocca={() => setBloccata(false)} />;

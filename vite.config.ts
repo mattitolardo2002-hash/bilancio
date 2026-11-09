@@ -5,7 +5,7 @@ import pacchetto from './package.json';
 
 // Colore di sfondo dell'app: usato anche per la barra di stato dell'iPhone
 // e per la schermata di avvio.
-const SFONDO = '#07090c';
+const SFONDO = '#060b16';
 
 // Regole di sicurezza (Content Security Policy) per la versione pubblicata.
 // Il browser carica solo i file dell'app stessa e BLOCCA ogni collegamento
@@ -72,8 +72,7 @@ export default defineConfig({
         // Dei font si salva solo l'alfabeto latino (le altre lingue non servono).
         globPatterns: [
           '**/*.{js,css,html,svg,png,webmanifest}',
-          '**/inter-latin-wght-normal-*.woff2',
-          '**/barlow-condensed-latin-*-normal-*.woff2',
+          '**/ibm-plex-sans-latin-*.woff2',
         ],
       },
     }),

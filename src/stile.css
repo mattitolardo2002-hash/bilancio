@@ -4,38 +4,41 @@
    basta modificare queste variabili.
    ========================================================= */
 :root {
-  --sfondo: #07090c;            /* fondo dell'app, quasi nero */
-  --superficie: #0f1217;        /* riquadri */
-  --superficie-alta: #161a21;   /* elementi premuti, campi */
-  --bordo: rgba(255, 255, 255, 0.065);
-  --traccia: rgba(255, 255, 255, 0.07); /* binari di barre e anelli */
-  --testo: #edf0f4;
-  --testo-tenue: #8d96a5;
-  --testo-spento: #5b6371;
-  --accento: #3b86f0;           /* unico colore d'accento: blu */
-  --accento-chiaro: #6aa5f6;
-  --accento-tenue: rgba(59, 134, 240, 0.14);
-  --positivo: #3ccf91;          /* entrate, "in linea" */
-  --negativo: #f06a5d;          /* budget superato */
-  --avviso: #e9b44c;
-  /* Luce dall'alto sui riquadri: dà profondità senza appesantire. */
-  --luce: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 60%);
-  --ombra: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  /* Tema "Private banking", lo stesso di Bilancio Pro sul Mac. */
+  --sfondo: #060b16;                         /* blu notte */
+  --superficie: rgba(18, 28, 47, 0.66);      /* pannelli in vetro */
+  --superficie-alta: rgba(30, 44, 70, 0.72); /* elementi premuti, campi */
+  --superficie-piena: #111a2b;               /* stessa tinta, opaca */
+  --bordo: rgba(150, 180, 230, 0.11);
+  --traccia: rgba(150, 180, 230, 0.10);      /* binari di barre e anelli */
+  --testo: #eef2f8;
+  --testo-tenue: #9fadc4;
+  --testo-spento: #6a7a94;
+  --accento: #4c8dff;
+  --accento-chiaro: #8db6ff;
+  --accento-tenue: rgba(76, 141, 255, 0.15);
+  --positivo: #34d399;
+  --negativo: #f87171;
+  --avviso: #f4c35a;
+  --luce: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 45%);
+  --ombra: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 20px 40px -26px rgba(0, 0, 0, 0.95);
+  --sfocatura: blur(20px) saturate(150%);
 
-  --raggio: 20px;
+  --raggio: 22px;
   --spazio: 16px;
   --tocco: 48px;                /* altezza minima di pulsanti e campi */
   --altezza-nav: 68px;
-  --numeri: 'Barlow Condensed', 'Inter Variable', sans-serif;
+  --numeri: 'IBM Plex Sans', -apple-system, sans-serif;
 
   color-scheme: dark;
-  font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-feature-settings: 'cv11', 'ss03'; /* forme di Inter più pulite */
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: 'tnum';
   font-size: 16px;
   line-height: 1.45;
   color: var(--testo);
   background: var(--sfondo);
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums; /* cifre a larghezza fissa: gli importi restano allineati */
 }
 
@@ -592,3 +595,171 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 13px; c
 .info-budget-riga > span:last-child { white-space: nowrap; }
 .info-budget strong { color: var(--testo); font-family: var(--numeri); font-weight: 600; font-size: 14px; }
 .info-budget .negativo strong { color: var(--negativo); }
+
+/* =========================================================
+   Livello "Private banking" (come Bilancio Pro sul Mac):
+   vetro, bordi di luce, atmosfera blu. Sovrascrive le regole sopra.
+   ========================================================= */
+
+/* ---------- Atmosfera: luci blu lente dietro il vetro ---------- */
+html { background: var(--sfondo); }
+body { background: transparent; }
+body::before {
+  content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 32% at 18% 6%, rgba(40, 100, 230, 0.42), transparent 70%),
+    radial-gradient(38% 30% at 92% 30%, rgba(80, 64, 200, 0.22), transparent 70%),
+    radial-gradient(45% 30% at 50% 100%, rgba(14, 138, 124, 0.16), transparent 70%);
+  animation: deriva 40s ease-in-out infinite alternate;
+}
+@keyframes deriva { to { transform: translate(4%, 3%) scale(1.06); } }
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(170, 195, 240, 0.12) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, #000 25%, transparent 75%);
+}
+
+/* ---------- Testi e numeri (IBM Plex) ---------- */
+.titolo-pagina { font-weight: 500; letter-spacing: -0.02em; background: linear-gradient(180deg, #fff 35%, #a8bcdc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sopratitolo { color: var(--accento-chiaro); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.etichetta { font-weight: 500; letter-spacing: 0.12em; color: var(--testo-tenue); }
+.titolo-riquadro { font-weight: 500; }
+.numero { font-weight: 500; font-size: 1em; letter-spacing: -0.01em; }
+.importo-grande { font-weight: 500; font-size: 44px; letter-spacing: -0.035em; margin: 8px 0 10px; }
+.importo-decimali { font-weight: 400; }
+.importo-medio { font-weight: 500; font-size: 21px; letter-spacing: -0.02em; }
+.importo-riga { font-size: 15.5px; }
+.importo-patrimonio { font-weight: 500; font-size: 28px; letter-spacing: -0.03em; }
+.tre-totali .importo-medio { font-size: 17px; }
+.riassunto .numero { font-size: 15px; }
+.scheda-conto .numero { font-size: 16.5px; }
+.anello-testo { font-weight: 500; font-size: 17px; }
+.ciambella-centro .numero { font-size: 18px; font-weight: 500; }
+.tastierino button { font-size: 24px; font-weight: 400; }
+.importo-inserito .importo-grande { font-size: 50px; }
+@media (max-width: 370px) { .importo-grande { font-size: 38px; } .importo-inserito .importo-grande { font-size: 44px; } }
+
+/* ---------- Riquadri in vetro con bordo di luce ---------- */
+.riquadro {
+  position: relative; border-color: transparent;
+  background: var(--luce), var(--superficie);
+  -webkit-backdrop-filter: var(--sfocatura); backdrop-filter: var(--sfocatura);
+}
+.riquadro::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(160deg, rgba(190, 210, 255, 0.32), rgba(150, 180, 230, 0.08) 35%, rgba(150, 180, 230, 0.05) 65%, rgba(120, 150, 230, 0.16));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.riquadro-eroe {
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(60, 120, 255, 0.40), transparent 55%),
+    radial-gradient(90% 100% at 100% 100%, rgba(90, 70, 220, 0.22), transparent 60%),
+    rgba(14, 24, 44, 0.78);
+}
+.riquadro-eroe::after { content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(170, 205, 255, 0.85), transparent); }
+.riquadro-eroe .importo-grande { background: linear-gradient(180deg, #fff 30%, #b9cff5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.riquadro-eroe .importo-decimali { -webkit-text-fill-color: #9fb3d6; }
+
+/* Tessere e schede interne: vetro più leggero. */
+.scheda-conto, .due-totali > div, .riepilogo div, .tessera-piccola, .azione {
+  background: rgba(150, 180, 230, 0.06); border-color: rgba(150, 180, 230, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- Pulsanti ---------- */
+.pulsante { font-weight: 500; border-color: rgba(150, 180, 230, 0.16); background: rgba(30, 44, 70, 0.75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.pulsante.primario {
+  background: linear-gradient(180deg, #5a98ff, #3a78ea); border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 26px -10px rgba(76, 141, 255, 0.9);
+}
+.pulsante-tondo, .pillola-mese, .chip, .ricerca, .campo-budget, .segmenti {
+  background: rgba(20, 31, 52, 0.7); border-color: rgba(150, 180, 230, 0.13);
+  -webkit-backdrop-filter: var(--sfocatura); backdrop-filter: var(--sfocatura);
+}
+.chip { font-weight: 500; }
+.chip[aria-checked='true'] { background: rgba(76, 141, 255, 0.18); border-color: rgba(120, 165, 255, 0.55); }
+.segmenti button { font-weight: 500; }
+.segmenti button[aria-selected='true'] { background: linear-gradient(180deg, #5a98ff, #3a78ea); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px -8px rgba(76, 141, 255, 0.9); }
+.azione-icona, .vuoto-icona { background: linear-gradient(140deg, rgba(76, 141, 255, 0.40), rgba(76, 141, 255, 0.10)); border: 1px solid rgba(130, 170, 255, 0.30); color: #d6e4ff; }
+
+/* ---------- Barra in basso ---------- */
+.barra-nav { background: linear-gradient(180deg, rgba(10, 18, 34, 0.72), rgba(6, 11, 22, 0.9)); border-top: 0; }
+.barra-nav::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(140, 180, 255, 0.35), transparent); }
+.voce-nav { font-weight: 500; }
+.voce-nav[aria-current='page'] svg { color: var(--accento-chiaro); filter: drop-shadow(0 0 8px rgba(76, 141, 255, 0.8)); }
+.nav-piu {
+  background: linear-gradient(160deg, #6aa3ff, #3a78ea);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 28px -8px rgba(76, 141, 255, 0.85), 0 0 0 5px var(--sfondo);
+}
+
+/* ---------- Finestre dal basso ---------- */
+.velo { background: rgba(3, 6, 12, 0.6); }
+.finestra {
+  background: linear-gradient(180deg, rgba(22, 34, 56, 0.97), rgba(13, 21, 37, 0.98));
+  -webkit-backdrop-filter: var(--sfocatura); backdrop-filter: var(--sfocatura);
+  border-color: rgba(150, 180, 230, 0.16);
+}
+.finestra-testa h2 { font-weight: 500; }
+.tastierino button { background: rgba(150, 180, 230, 0.06); }
+.tastierino button:active { background: rgba(76, 141, 255, 0.2); }
+.scelta-area { background: rgba(150, 180, 230, 0.05); }
+.scelta-area[aria-checked='true'] { background: rgba(76, 141, 255, 0.16); border-color: rgba(120, 165, 255, 0.6); }
+
+/* ---------- Icone delle aree: sobrie, con il colore solo nel punto ---------- */
+.icona-area {
+  position: relative; color: #c9d5e8;
+  background: linear-gradient(180deg, rgba(150, 180, 230, 0.13), rgba(150, 180, 230, 0.04));
+  border: 1px solid rgba(150, 180, 230, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.icona-area-punto { position: absolute; right: -2px; bottom: -2px; border-radius: 50%; box-shadow: 0 0 0 2px #0f1828; }
+
+/* ---------- Blocco ---------- */
+.blocco h1 { font-weight: 500; }
+.blocco-logo { width: 96px; height: 96px; margin: -8px 0 -4px; filter: drop-shadow(0 10px 24px rgba(40, 100, 230, 0.45)); animation: respira 3.6s ease-in-out infinite; }
+@keyframes respira { 50% { filter: drop-shadow(0 10px 30px rgba(76, 141, 255, 0.75)); transform: translateY(-2px); } }
+.pallini span.pieno { background: var(--accento-chiaro); border-color: var(--accento-chiaro); box-shadow: 0 0 10px rgba(76, 141, 255, 0.8); }
+.blocco-tasti button { background: rgba(150, 180, 230, 0.07); border: 1px solid rgba(150, 180, 230, 0.12); }
+
+/* ---------- Entrata delle schermate: i riquadri arrivano a cascata ---------- */
+.pagina > * { animation: blocco-entra 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.pagina > *:nth-child(2) { animation-delay: 60ms; }
+.pagina > *:nth-child(3) { animation-delay: 120ms; }
+.pagina > *:nth-child(4) { animation-delay: 180ms; }
+.pagina > *:nth-child(n+5) { animation-delay: 240ms; }
+@keyframes blocco-entra { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .pagina > *, body::before, .blocco-logo { animation: none !important; } }
+
+/* =========================================================
+   Animazione d'apertura
+   ========================================================= */
+.avvio { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; align-content: center; gap: 0; background: #050a14;  }
+.avvio.esce { animation: avvio-esce 0.65s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+@keyframes avvio-esce { to { opacity: 0; transform: scale(1.04); filter: blur(8px); } }
+.avvio-bagliore {
+  position: absolute; width: 900px; height: 900px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(58, 127, 240, 0.42), rgba(58, 127, 240, 0.08) 40%, transparent 65%);
+  animation: avvio-bagliore 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes avvio-bagliore { 0% { transform: scale(0.3); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1); opacity: 0.75; } }
+.avvio-logo { position: relative; width: 136px; height: 136px; overflow: visible; filter: drop-shadow(0 24px 50px rgba(20, 70, 200, 0.55)); }
+.avvio-forma { transform-box: fill-box; transform-origin: center; animation: avvio-forma 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes avvio-forma { from { opacity: 0; transform: scale(0.55) rotate(-8deg); filter: blur(14px) brightness(1.8); } }
+.avvio-barre rect { transform-box: fill-box; transform-origin: bottom; animation: avvio-barra 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.avvio-barre .b1 { animation-delay: 0.45s; }
+.avvio-barre .b2 { animation-delay: 0.6s; }
+.avvio-barre .b3 { animation-delay: 0.75s; }
+@keyframes avvio-barra { from { transform: scaleY(0); } }
+.avvio-linea, .avvio-alone { stroke-dasharray: 1; stroke-dashoffset: 1; animation: avvio-disegna 0.85s cubic-bezier(0.65, 0, 0.35, 1) 1.05s forwards; }
+@keyframes avvio-disegna { to { stroke-dashoffset: 0; } }
+.avvio-riflesso { animation: avvio-riflesso 0.9s ease-in-out 1.75s both; }
+@keyframes avvio-riflesso { from { transform: skewX(-18deg) translateX(0); } to { transform: skewX(-18deg) translateX(1500px); } }
+.avvio-nome { position: relative; margin-top: 26px; font-size: 30px; font-weight: 500; letter-spacing: -0.02em; display: flex; }
+.avvio-nome span { display: inline-block; background: linear-gradient(180deg, #fff 35%, #a8bcdc); -webkit-background-clip: text; background-clip: text; color: transparent; animation: avvio-lettera 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes avvio-lettera { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+.avvio-motto { position: relative; margin: 16px 28px 0; text-align: center; animation: avvio-motto 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.05s both; }
+.avvio-motto blockquote { margin: 0; font-size: 15px; font-style: italic; font-weight: 400; color: #c3d2ea; letter-spacing: 0.01em; }
+.avvio-motto figcaption { margin-top: 8px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8db6ff; }
+@keyframes avvio-motto { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
