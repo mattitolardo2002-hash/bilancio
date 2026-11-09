@@ -51,9 +51,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Finanza personale',
-        short_name: 'Finanza',
-        description: 'Finanza personale: movimenti, budget e patrimonio',
+        name: 'Patrimonio',
+        short_name: 'Patrimonio',
+        description: 'Le tue finanze personali: movimenti, budget, fondi e patrimonio',
         lang: 'it',
         start_url: '.',
         scope: '.',

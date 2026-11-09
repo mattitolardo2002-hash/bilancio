@@ -162,7 +162,7 @@ export function Altro({ esporta = false }: { esporta?: boolean }) {
       </section>
 
       <p className="versione">
-        <IconDownload size={14} stroke={1.7} /> Finanza personale · versione {__VERSIONE__}
+        <IconDownload size={14} stroke={1.7} /> Patrimonio · versione {__VERSIONE__}
       </p>
 
       <FinestraEsporta
