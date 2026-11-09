@@ -49,7 +49,7 @@ export function Blocco({ onSblocca }: { onSblocca: () => void }) {
   return (
     <div className="blocco">
       <img className="blocco-logo" src={logo} alt="" aria-hidden="true" />
-      <h1>Bilancio bloccato</h1>
+      <h1>Finanza personale</h1>
       <p className="testo-tenue">{attesa > 0 ? `Troppi tentativi: riprova tra ${attesa} s` : 'Inserisci il codice'}</p>
       <div className="pallini" aria-label={`${codice.length} cifre su 6`}>
         {Array.from({ length: 6 }, (_, i) => <span key={i} className={i < codice.length ? 'pieno' : ''} />)}

@@ -3,7 +3,7 @@
 // Si salta toccando lo schermo; niente animazione se l'iPhone chiede meno movimento.
 import { useEffect, useState } from 'react';
 
-const NOME = 'Bilancio';
+const NOME = 'Finanza personale';
 const DURATA = 2900;
 
 export function Avvio({ onFine }: { onFine: () => void }) {
