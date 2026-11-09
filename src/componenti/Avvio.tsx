@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 
 const NOME = 'Bilancio';
-const DURATA = 3700;
+const DURATA = 2900;
 
 export function Avvio({ onFine }: { onFine: () => void }) {
   const [uscita, setUscita] = useState(false);
@@ -84,10 +84,6 @@ export function Avvio({ onFine }: { onFine: () => void }) {
           <span key={i} style={{ animationDelay: `${1450 + i * 45}ms` }}>{c === ' ' ? ' ' : c}</span>
         ))}
       </div>
-      <figure className="avvio-motto">
-        <blockquote>“Il rischio nasce dal non sapere cosa stai facendo.”</blockquote>
-        <figcaption>Warren Buffett</figcaption>
-      </figure>
     </div>
   );
 }
