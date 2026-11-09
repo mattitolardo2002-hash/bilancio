@@ -3,6 +3,7 @@ import { db } from './dati/db';
 import { leggiBlocco } from './dati/blocco';
 import { Blocco } from './componenti/Blocco';
 import { Avvio } from './componenti/Avvio';
+import { PrimoBlocco } from './componenti/PrimoBlocco';
 import { usePosizione, vai, useApriNuovoMovimento } from './navigazione';
 import { BarraNavigazione } from './componenti/BarraNavigazione';
 import { NuovoMovimento } from './componenti/NuovoMovimento';
@@ -34,8 +35,14 @@ export function App() {
   }, []);
   // Blocco all'apertura e quando si torna nell'app dopo più di un minuto.
   const [bloccata, setBloccata] = useState<boolean | null>(null);
+  // Nessun blocco impostato (primo avvio o app appena aggiunta alla Home):
+  // prima di entrare si sceglie il codice e si collega Face ID.
+  const [senzaBlocco, setSenzaBlocco] = useState(false);
   useEffect(() => {
-    leggiBlocco().then((cfg) => setBloccata(!!cfg));
+    leggiBlocco().then((cfg) => {
+      setSenzaBlocco(!cfg);
+      setBloccata(!!cfg);
+    });
     let uscita = 0;
     const cambio = () => {
       if (document.hidden) uscita = Date.now();
@@ -60,6 +67,7 @@ export function App() {
   if (intro) return <Avvio onFine={fineIntro} />;
   // Finché non sappiamo se c'è il blocco non mostriamo niente: nessun dato visibile.
   if (bloccata === null) return null;
+  if (senzaBlocco) return <PrimoBlocco onFatto={() => setSenzaBlocco(false)} />;
   if (bloccata) return <Blocco onSblocca={() => setBloccata(false)} />;
 
   return (
