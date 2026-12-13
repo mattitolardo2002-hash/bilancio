@@ -8,7 +8,8 @@ import { centesimi } from './formato';
 //  - un valore aggiornato a mano (es. il valore degli ETF letto sull'app del broker);
 // poi si aggiungono i movimenti successivi:
 //  - entrate sul conto: +   spese dal conto: −
-//  - investimento: − dal conto da cui escono i soldi, + nel fondo dell'area.
+//  - investimento: − dal conto da cui escono i soldi, + nel fondo dell'area
+//    (se l'area è "fuori conto", come il fondo pensione in busta paga, solo + nel fondo).
 // I movimenti senza conto valgono per il conto principale.
 
 export interface DatiConti {
@@ -35,7 +36,8 @@ export function effetto(m: Movimento, contoId: string, d: Pick<DatiConti, 'aree'
   if (a.tipo === 'entrata' && da === contoId) e += m.importo;
   if (a.tipo === 'spesa' && da === contoId) e -= m.importo;
   if (a.tipo === 'investimento') {
-    if (da === contoId) e -= m.importo;
+    // Trattenuto in busta paga (es. fondo pensione): non esce da nessun conto.
+    if (da === contoId && !a.fuoriConto) e -= m.importo;
     if (a.fondoId === contoId) e += m.importo;
   }
   return e;

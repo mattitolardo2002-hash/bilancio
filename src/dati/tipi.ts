@@ -23,6 +23,11 @@ export interface Area {
    * Se manca vale il valore predefinito (vedi eFissa in logica/bilancio.ts).
    */
   fissa?: boolean;
+  /**
+   * Solo per gli investimenti: i soldi non escono da nessun conto
+   * (es. fondo pensione trattenuto in busta paga). Il movimento fa solo crescere il fondo.
+   */
+  fuoriConto?: boolean;
 }
 
 /** Un movimento registrato. L'importo è sempre positivo: il tipo lo dà l'area. */

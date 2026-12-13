@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Area, Budget, Conto, Movimento, SaldoIniziale, Valutazione } from './tipi';
-import { AREE_INIZIALI, CONTI_INIZIALI } from './datiIniziali';
+import { AREE_INIZIALI, CONTI_INIZIALI, novitaDaAggiungere } from './datiIniziali';
 
 // Database locale (IndexedDB) gestito con Dexie: più solido del localStorage
 // usato dalla vecchia app e senza limiti pratici di spazio.
@@ -32,6 +32,18 @@ db.version(1).stores({
 db.version(2).stores({
   valutazioni: 'id, contoId, data',
 });
+
+// Versione 3: per chi usa già l'app arrivano "Acquisti extra ETF" e il fondo pensione.
+// Nessun dato esistente viene toccato: si aggiunge solo ciò che manca.
+db.version(3)
+  .stores({})
+  .upgrade(async (tx) => {
+    const aree = await tx.table('aree').toArray();
+    const conti = await tx.table('conti').toArray();
+    const n = novitaDaAggiungere(aree, conti);
+    if (n.conti.length) await tx.table('conti').bulkAdd(n.conti);
+    if (n.aree.length) await tx.table('aree').bulkAdd(n.aree);
+  });
 
 // Al primissimo avvio crea le macro-aree della vecchia app.
 db.on('populate', async (tx) => {

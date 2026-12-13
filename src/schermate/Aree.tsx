@@ -41,6 +41,7 @@ export function Aree({ dati }: { dati: DatiApp }) {
                     {eFissa(a) ? 'Fissa · ' : ''}
                     {conteggio.get(a.id) ?? 0} {conteggio.get(a.id) === 1 ? 'movimento' : 'movimenti'}
                     {a.tipo === 'investimento' && a.fondoId ? ` · va in ${dati.conti.find((c) => c.id === a.fondoId)?.nome ?? '—'}` : ''}
+                    {a.fuoriConto ? ' · busta paga' : ''}
                   </span>
                 </span>
                 <IconChevronRight size={18} stroke={1.8} className="testo-tenue" />
@@ -75,6 +76,7 @@ function ModificaArea({
   const [colore, setColore] = useState(area?.colore ?? 'blu');
   const [fondoId, setFondoId] = useState(area?.fondoId ?? '');
   const [fissa, setFissa] = useState(area ? eFissa(area) : false);
+  const [fuoriConto, setFuoriConto] = useState(area?.fuoriConto ?? false);
   const [errore, setErrore] = useState('');
   const [elimina, setElimina] = useState(false);
   const [destinazione, setDestinazione] = useState('');
@@ -97,6 +99,7 @@ function ModificaArea({
       ordine: area?.ordine ?? Math.max(0, ...dati.elencoAree.map((a) => a.ordine)) + 1,
       fondoId: tipo === 'investimento' ? fondoId || undefined : undefined,
       fissa: tipo === 'spesa' ? fissa : undefined,
+      fuoriConto: tipo === 'investimento' && fuoriConto ? true : undefined,
     });
     onChiudi();
   };
@@ -184,6 +187,15 @@ function ModificaArea({
             <small>Affitto, bollette, abbonamenti: pagate una volta al mese, non contano nel ritmo di tutti i giorni.</small>
           </span>
           <input type="checkbox" className="interruttore" checked={fissa} onChange={(e) => setFissa(e.target.checked)} />
+        </label>
+      )}
+      {tipo === 'investimento' && (
+        <label className="riga-scelta riga-interruttore">
+          <span>
+            Trattenuto in busta paga
+            <small>I soldi non escono dal conto corrente: fa solo crescere il fondo (es. fondo pensione).</small>
+          </span>
+          <input type="checkbox" className="interruttore" checked={fuoriConto} onChange={(e) => setFuoriConto(e.target.checked)} />
         </label>
       )}
       {tipo === 'investimento' && (

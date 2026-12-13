@@ -160,7 +160,8 @@ export function NuovoMovimento({
       descrizione: descrizione.trim(),
       areaId: area.id,
       importo,
-      contoId: contoId || undefined,
+      // Trattenuto in busta paga: non esce da nessun conto.
+      contoId: area.fuoriConto ? undefined : contoId || undefined,
       creato: movimento?.creato ?? new Date().toISOString(),
     };
     try {
@@ -168,7 +169,7 @@ export function NuovoMovimento({
     } catch {
       return setErrore('Non salvato: riprova. Se succede ancora, fai un backup da Altro.');
     }
-    if (contoId) await scriviImpostazione('ultimoConto', contoId);
+    if (contoId && !area.fuoriConto) await scriviImpostazione('ultimoConto', contoId);
     onChiudi();
   };
 
@@ -305,7 +306,9 @@ export function NuovoMovimento({
         )}
 
         <div className="riga-dettagli">
-          {contiLiquidi.length > 0 && (
+          {area?.fuoriConto ? (
+            <span className="chip" aria-checked="true">Trattenuto in busta paga</span>
+          ) : contiLiquidi.length > 0 && (
             <div className="scorri-conti" role="radiogroup" aria-label={tipo === 'entrata' ? 'Su quale conto' : 'Da quale conto'}>
               {contiLiquidi.map((c) => (
                 <button key={c.id} type="button" role="radio" aria-checked={c.id === contoId} className="chip" onClick={() => setContoId(c.id)}>
@@ -322,7 +325,7 @@ export function NuovoMovimento({
         </div>
         {tipo === 'investimento' && area && (
           <p className="nota-fondo">
-            {dati?.conti.find((c) => c.id === contoId)?.nome ?? 'Conto'} <IconArrowRight size={14} stroke={2} />{' '}
+            {area.fuoriConto ? 'Busta paga' : dati?.conti.find((c) => c.id === contoId)?.nome ?? 'Conto'} <IconArrowRight size={14} stroke={2} />{' '}
             {fondo ? fondo.nome : 'nessun fondo collegato (si sceglie in Altro › Conti e fondi)'}
           </p>
         )}

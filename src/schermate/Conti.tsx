@@ -6,7 +6,7 @@ import type { DatiApp } from '../dati/usaDati';
 import { saldoConto } from '../logica/conti';
 import { dataLocale, euro, leggiImporto, dataBreve } from '../logica/formato';
 import { Finestra, Conferma } from '../componenti/Finestra';
-import { ICONE_AREA, COLORI_AREA } from '../componenti/IconaArea';
+import { ICONE_AREA, COLORI_AREA, IconaArea } from '../componenti/IconaArea';
 import { RigaConto } from './Home';
 import { vai } from '../navigazione';
 
@@ -144,6 +144,22 @@ function Modulo({
 
   const saldoCalcolato = c ? saldoConto(c.id, oggi, dati) : 0;
 
+  // Per un fondo: quanto è arrivato da ogni area (es. PAC e acquisti extra nello stesso ETF).
+  const versamenti = c && c.tipo === 'investimento'
+    ? dati.elencoAree
+        .filter((a) => a.tipo === 'investimento' && a.fondoId === c.id)
+        .map((a) => {
+          const mov = dati.movimenti.filter((m) => m.areaId === a.id);
+          return {
+            a,
+            totale: mov.reduce((t, m) => t + m.importo, 0),
+            anno: mov.filter((m) => m.data.startsWith(`${anno}-`)).reduce((t, m) => t + m.importo, 0),
+            volte: mov.length,
+          };
+        })
+        .filter((v) => v.volte > 0)
+    : [];
+
   return (
     <>
       <Finestra aperta titolo={nuovo ? 'Nuovo conto o fondo' : c!.nome} onChiudi={onChiudi}>
@@ -178,7 +194,7 @@ function Modulo({
         {!nuovo && (
           <label className="campo">
             <span>
-              {tipo === 'investimento' ? 'Valore di oggi (lo leggi sull’app del broker)' : 'Saldo vero di oggi (se non torna)'}
+              {tipo === 'investimento' ? 'Valore di oggi (lo leggi sull’app del broker o del fondo)' : 'Saldo vero di oggi (se non torna)'}
             </span>
             <input type="text" inputMode="decimal" value={valoreOggi} onChange={(e) => setValoreOggi(e.target.value)} placeholder={euro(saldoCalcolato)} />
             <small>
@@ -186,6 +202,21 @@ function Modulo({
               {ultimoValore && ` · ultimo aggiornamento ${dataBreve(ultimoValore.data)}`}
             </small>
           </label>
+        )}
+        {versamenti.length > 0 && (
+          <div className="versamenti-fondo">
+            <span className="etichetta">Versamenti</span>
+            {versamenti.map(({ a, totale, anno: nellAnno, volte }) => (
+              <div key={a.id} className="versamenti-riga">
+                <IconaArea area={a} misura={32} />
+                <span className="versamenti-testo">
+                  <span>{a.nome}</span>
+                  <small>{volte} {volte === 1 ? 'versamento' : 'versamenti'} · {euro(nellAnno)} nel {anno}</small>
+                </span>
+                <span className="numero">{euro(totale)}</span>
+              </div>
+            ))}
+          </div>
         )}
         {!nuovo && tipo === 'liquidita' && c!.id !== dati.principaleId && (
           <button type="button" className="pulsante" onClick={() => scriviImpostazione('contoPrincipale', c!.id)}>
